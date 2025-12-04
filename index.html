@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki Yu-Gi-Oh! - Master Duel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><i class="fas fa-dragon"></i> Yu-Gi-Oh! Wiki</div>
+        <ul>
+            <li>
+                <a href="#" onclick="navegar('home')" id="link-home" class="active">
+                    <i class="fas fa-home"></i> Início
+                </a>
+            </li>
+            
+            <li>
+                <a href="#" onclick="navegar('tutorial')" id="link-tutorial">
+                    <i class="fas fa-book-open"></i> Aprenda a Ler
+                </a>
+            </li>
+
+            <li>
+                <a href="#" onclick="navegar('deuses')" id="link-deuses">
+                    <i class="fas fa-bolt"></i> Lendas Divinas
+                </a>
+            </li>
+
+            <li>
+                <a href="#" onclick="navegar('regras')" id="link-regras">
+                    <i class="fas fa-gavel"></i> Regras
+                </a>
+            </li>
+
+            <li>
+                <a href="#" onclick="navegar('historia')" id="link-historia">
+                    <i class="fas fa-scroll"></i> História
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section id="view-home" class="view-section">
+            <div class="hero-banner">
+                <h1>Entenda o Yu-Gi-Oh!</h1>
+                <p>Bem-vindo à wiki para novos duelistas. Aqui, você poderá aprender as regras básicas, entender a estrutura das cartas e conhecer as lendas antigas de um dos jogos de cartas mais famosos do mundo.</p>
+                
+                <div class="cta-buttons">
+                    <button class="btn-primary" onclick="navegar('tutorial')">Começar a Aprender</button>
+                    <button class="btn-secondary" onclick="navegar('regras')">Ver Regras Oficiais</button>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Fácil de Entender</h3>
+                        <p>Tutoriais visuais e diretos.</p>
+                    </div>
+                    
+                    <div class="feature-box">
+                        <i class="fas fa-users"></i>
+                        <h3>Para Iniciantes</h3>
+                        <p>O mais mastigado possível.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="view-deuses" class="view-section hidden">
+            <header>
+                <h1>Os Três Deuses Egípicios</h1>
+                <p>Toque em uma carta para ler sua descrição.</p>
+            </header>
+            
+            <div class="card-selection">
+                <div class="card-wrapper" id="card-obelisco" onclick="carregarCarta('obelisco')">
+                    <img src="obelisco.jpg" alt="Obelisco">
+                </div>
+                <div class="card-wrapper" id="card-slifer" onclick="carregarCarta('slifer')">
+                    <img src="slifer.jpg" alt="Slifer">
+                </div>
+                <div class="card-wrapper" id="card-ra" onclick="carregarCarta('ra')">
+                    <img src="ra.jpg" alt="Rá">
+                </div>
+            </div>
+
+            <div id="details-panel" class="hidden">
+                <div class="panel-header">
+                    <h2 id="nome-carta">Nome</h2>
+                    <button id="btn-fechar" onclick="fecharPainelDetalhes()"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="description-box">
+                    <h3>Descrição e Efeito</h3>
+                    <p id="desc-texto">...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-tutorial" class="view-section hidden">
+            <header>
+                <h1>Estrutura de uma Carta</h1>
+                <p>Aprenda a identificar os elementos de uma carta.</p>
+            </header>
+            <div class="rulebook-layout">
+                <div class="card-diagram-container">
+                    <img src="albaz.jpg" alt="Exemplo: Fallen of Albaz" class="tutorial-card-img">
+                    <div class="marker m-1" title="Nome">1</div>
+                    <div class="marker m-2" title="Nível">2</div>
+                    <div class="marker m-3" title="Atributo">3</div>
+                    <div class="marker m-4" title="Tipo">4</div>
+                    <div class="marker m-5" title="Número">5</div>
+                    <div class="marker m-6" title="ATK/DEF">6</div>
+                    <div class="marker m-7" title="Descrição">7</div>
+                </div>
+                <div class="rulebook-explanations">
+                    <div class="rule-item"><div class="rule-title"><span class="badge">1</span> Nome da Carta</div><p>O nome que a carta possui.</p></div>
+                    <div class="rule-item"><div class="rule-title"><span class="badge">2</span> Nível</div><p>O número de estrelas significa o nível daquela carta monstro.</p></div>
+                    <div class="rule-item"><div class="rule-title"><span class="badge">3</span> Atributo</div><p>O elemento que aquele monstro possui. São 6 elementos principais: Terra, Trevas, Luz, Vento, Água e Fogo.</p></div>
+                    <div class="rule-item"><div class="rule-title"><span class="badge">4</span> Tipo</div><p>O tipo/espécie daquele monstro. Existem muitos tipos de monstros no jogo.</p></div>
+                    <div class="rule-item"><div class="rule-title"><span class="badge">5</span> Número</div><p>Código da coleção em que aquela carta foi lançada.</p></div>
+                    <div class="rule-item"><div class="rule-title"><span class="badge">6</span> ATK / DEF</div><p>O ataque e a defesa daquele monstro.</p></div>
+                    <div class="rule-item"><div class="rule-title"><span class="badge">7</span> Efeito</div><p>Certos tipos de cartas possuem efeitos únicos.</p></div>
+                </div>
+            </div>
+
+            <div class="tutorial-cta">
+                <p>Aprenda mais sobre os outros tipos de carta no livro geral de regras</p>
+                <button class="btn-primary" onclick="navegar('regras')">Ler Livro de Regras</button>
+            </div>
+
+        </section>
+
+        <section id="view-regras" class="view-section hidden">
+            <header>
+                <h1>Livro de Regras Oficial</h1>
+                <p>Clique na capa para ler.</p>
+            </header>
+            <div class="rulebook-stack-container">
+                <div class="rule-stack" onclick="abrirModal(1)">
+                    <img src="regra1.jpg" alt="Manual" class="stack-cover">
+                    <div class="paper-layer layer-1"></div>
+                    <div class="paper-layer layer-2"></div>
+                    <span class="click-hint"><i class="fas fa-hand-pointer"></i> Ler Manual</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-historia" class="view-section hidden">
+            <header><h1>A Origem do Duelo</h1></header>
+            <div class="text-content">
+                <p><i class="fas fa-hourglass-half"></i> Yu-Gi-Oh! (遊☆戯☆王, Yū☆gi☆ō; lit. rei dos jogos) é uma franquia de mídia com o tema "cartas e duelos" de propriedade da editora Shueisha junto da fabricante Konami. A franquia nasceu como uma série de mangá sobre jogo escrita e ilustrada por Kazuki Takahashi. A série foi originalmente publicada pela editora Shueisha na revista Weekly Shōnen Jump entre 1996 e 2004. A trama segue a história de um menino chamado Yugi Muto, que remonta o antigo Enigma do Milênio, e desperta um espírito dentro de seu corpo com a personalidade de um jogador e que resolve seus conflitos usando vários jogos.
+
+Duas adaptações em anime do mangá original foram produzidas: uma pela Toei Animation com o mesmo nome, que foi ao ar de 4 de abril de 1998 a 10 de outubro de 1998, com 27 episódios; e outra produzida pela Nihon Ad Systems e animada pelo Studio Gallop intitulada Yu-Gi-Oh! Duel Monsters, que foi ao ar entre abril de 2000 e setembro de 2004, com 224 episódios. O segundo anime expandiu uma franquia que inclui vários animes spin-offs, Trading Card Game e diversos vídeo games.
+
+A maioria das encarnações da franquias envolvem o jogo de cartas fictício chamado Duel Monsters (Monstros de Duelo) onde cada jogador usa cartas para um "duelo" entre si, em uma batalha simulada de duelo de "monstros". O Yu-Gi-Oh! Trading Card Game publicado pela Konami é a contraparte do mundo real para este jogo ficcional em que é livremente baseado.
+
+No Brasil, o mangá de Yu-Gi-Oh! foi publicado pela editora JBC entre 2006 e 2010. A segunda adaptação em anime do mangá, Yu-Gi-Oh! Duel Monsters, foi exibida em 2002 pela Nickelodeon, e entre 2003 e 2004, pela TV Globo.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="image-modal" class="modal hidden" onclick="fecharModal(event)">
+        <span class="close-btn" onclick="fecharModal(event)">&times;</span>
+        <div class="modal-content-wrapper" onclick="pararPropagacao(event)">
+            <a class="nav-btn prev" onclick="mudarPagina(-1)">&#10094;</a>
+            <img id="img-ampliada" src="" alt="Regra">
+            <a class="nav-btn next" onclick="mudarPagina(1)">&#10095;</a>
+            <div id="caption">Página 1</div>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2024 Konami Fan Project</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
